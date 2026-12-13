@@ -1,0 +1,14 @@
+﻿# 远程 PostgreSQL 16 / 数据库 clawhunt_3024 证据（2026-12-13 第二轮复审修改后重跑）
+
+## 表清单（由 conftest 的 create_all 建表）
+public: orgs, probe_records, role_permissions, roles, sites, user_roles, users
+
+## 提交态种子核验（独立脚本，验证数据确实写入 PG16）
+tables= orgs, probe_records, role_permissions, roles, sites, user_roles, users
+seeded_records= 9
+pg_probe_records_rows= 9
+org_level_grants= 1
+after_cleanup_rows= 0
+
+连接串用占位凭据：postgresql+psycopg://<user>:***@<host>:55432/clawhunt_3024
+（真实口令取自 clawhunt-pg16 容器环境变量，不写入仓库或交付文件。）

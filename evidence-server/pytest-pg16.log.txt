@@ -1,0 +1,26 @@
+﻿# 远程 PostgreSQL 16 实跑日志（2026-12-13 第二轮复审修改后重跑；远程主机与路径已脱敏为 <remote>）
+# 两次运行：先 pytest -q --junitxml=reports/junit-knowledge-admin.xml，再 pytest -q -k "allowed_permissions or forbidden_permissions"
+# 复现命令（凭据用占位符，真实口令来自 clawhunt-pg16 容器环境变量 POSTGRES_PASSWORD，不要写进仓库）：
+#   export DATABASE_URL='postgresql+psycopg://<user>:***@<host>:55432/clawhunt_3024'
+#   <remote>/clawhunt-3024/venv/bin/python -m pytest -q --junitxml=reports/junit-knowledge-admin.xml
+#   <remote>/clawhunt-3024/venv/bin/python -m pytest -q -k "allowed_permissions or forbidden_permissions"
+# 远程代码与本地一致（md5）：tests/test_role_knowledge_admin.py=580a71ecb56cb0a83d05eb8592d08648，tests/conftest.py=d75a88f231048ca08da5fc8486617364，
+#   tests/fixtures/probe_app.py=29d06fd8174909f3fd578435a2e5b081，tests/fixtures/probe_seed.py=c5302c2f8339bbf863d44646ad606cbb，
+#   tests/fixtures/role_matrix_knowledge_admin.yml=88a3cd7aea19ae7ed4dca19b336b1417，README.md=002b2296a4086ccaa7ed7430276481bb
+
+...........................................                              [100%]
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <remote>/clawhunt-3024/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+43 passed, 1 warning in 0.88s
+....................................                                     [100%]
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <remote>/clawhunt-3024/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 7 deselected, 1 warning in 0.71s

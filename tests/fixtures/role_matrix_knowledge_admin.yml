@@ -1,0 +1,49 @@
+# 角色矩阵种子（订单 3024）
+# 全部为虚构测试数据，不含任何真实企业或个人信息。
+org:
+  code: fictional-group
+  name: 虚构集团（测试用）
+
+sites:
+  - code: A
+    name: 会所 A（虚构）
+  - code: B
+    name: 会所 B（虚构）
+
+role:
+  code: knowledge_admin
+  name: 知识管理员
+  org_level: true
+
+tester:
+  display_name: 知识管理测试员（虚构）
+  colleague_display_name: 会所 A 同事（虚构）
+  site_b_colleague_display_name: 会所 B 同事（虚构）
+
+permissions:
+  allowed:
+    - code: kb.article.read
+      scope: org
+    - code: kb.article.write
+      scope: org
+    - code: kb.article.publish
+      scope: org
+    - code: kb.sop.manage
+      scope: org
+    - code: ai.review.approve
+      scope: org
+    - code: ai.assistant.use
+      scope: self
+  forbidden:
+    - crm.member.read_basic
+    - crm.member.read
+    - crm.export
+    - opp.demand.read
+    - lead.prospect.read
+    - front.visitor.read
+    - space.booking.read
+    - event.manage
+    - dash.site.read
+    - dash.exec.read
+    - iam.user.read
+    - sys.config.manage
